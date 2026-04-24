@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yameah Okike — ICT & Solutions Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       EASY EDIT ZONE — update your details here
+       ============================================= */
+
+    :root {
+      /* Colors — change these to restyle the whole site */
+      --cream:    #F5F0E8;
+      --sand:     #E8DFD0;
+      --terracota:#C4623A;
+      --rust:     #A84A28;
+      --dark:     #1C1A17;
+      --mid:      #5A5248;
+      --light:    #8C857C;
+
+      /* Spacing */
+      --max-w: 860px;
+      --section-gap: 100px;
+    }
+
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(245,240,232,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,98,58,0.12);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--terracota);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--mid);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--terracota); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 40px 60px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracota);
+      font-weight: 500;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-name {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--dark);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--terracota);
+    }
+    .hero-tagline {
+      margin-top: 24px;
+      font-size: 1.15rem;
+      color: var(--mid);
+      max-width: 520px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-cta {
+      margin-top: 40px;
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--terracota);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--terracota);
+      border: 1.5px solid var(--terracota);
+    }
+    .btn-outline:hover { background: var(--terracota); color: #fff; transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 40px;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--light);
+      display: flex; align-items: center; gap: 10px;
+      opacity: 0; animation: fadeUp 0.7s 0.9s forwards;
+    }
+    .hero-scroll::before {
+      content: ''; display: block;
+      width: 40px; height: 1px; background: var(--light);
+    }
+
+    /* ── Section base ── */
+    section {
+      padding: var(--section-gap) 40px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracota);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 40px;
+    }
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, var(--terracota), transparent);
+      margin-bottom: 60px;
+      opacity: 0.3;
+    }
+
+    /* ── About ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-text p { color: var(--mid); margin-bottom: 16px; }
+    .about-facts {
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 28px 32px;
+      border-left: 3px solid var(--terracota);
+    }
+    .about-facts h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .fact-row {
+      display: flex; justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(92,82,72,0.12);
+      font-size: 0.88rem;
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-row span:first-child { color: var(--light); }
+    .fact-row span:last-child { color: var(--dark); font-weight: 500; text-align: right; }
+
+    /* ── Experience ── */
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 32px;
+      margin-bottom: 52px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(92,82,72,0.12);
+    }
+    .exp-item:last-child { border-bottom: none; margin-bottom: 0; }
+    .exp-meta { padding-top: 4px; }
+    .exp-company {
+      font-weight: 500;
+      color: var(--terracota);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+    .exp-date {
+      font-size: 0.78rem;
+      color: var(--light);
+      letter-spacing: 0.04em;
+    }
+    .exp-role {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .exp-desc {
+      color: var(--mid);
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+    .exp-bullets {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .exp-bullets li {
+      font-size: 0.88rem;
+      color: var(--mid);
+      padding-left: 16px;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--terracota);
+      font-size: 0.8rem;
+    }
+    .contrib-tag {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(196,98,58,0.1);
+      color: var(--terracota);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Projects ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 28px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--terracota);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: rgba(196,98,58,0.25); transform: translateY(-3px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .project-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      font-size: 0.87rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 16px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 3px;
+      background: rgba(28,26,23,0.07);
+      color: var(--mid);
+      font-weight: 500;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .skill-group {
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .skill-group h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--terracota);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(196,98,58,0.2);
+    }
+    .skill-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .skill-list li {
+      font-size: 0.87rem;
+      color: var(--mid);
+    }
+
+    /* ── Certs ── */
+    .certs-row {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .cert-badge {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 16px 22px;
+      border-left: 3px solid var(--terracota);
+    }
+    .cert-badge .cert-icon { font-size: 1.5rem; }
+    .cert-badge .cert-info { }
+    .cert-badge .cert-name {
+      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--dark);
+    }
+    .cert-badge .cert-issuer {
+      font-size: 0.77rem;
+      color: var(--light);
+    }
+
+    /* ── Education ── */
+    .edu-item {
+      display: flex; justify-content: space-between; align-items: start;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(92,82,72,0.12);
+    }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-school {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .edu-degree { font-size: 0.9rem; color: var(--mid); }
+    .edu-year {
+      font-size: 0.82rem;
+      color: var(--light);
+      white-space: nowrap;
+      padding-top: 4px;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: var(--sand);
+      max-width: 100%;
+      padding: var(--section-gap) 40px;
+    }
+    #contact .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-intro p {
+      color: var(--mid);
+      margin-bottom: 24px;
+      font-size: 0.93rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--terracota); }
+    .contact-link .link-icon { font-size: 1rem; }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--light);
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group textarea {
+      background: var(--cream);
+      border: 1px solid rgba(92,82,72,0.2);
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--dark);
+      transition: border-color 0.2s;
+      outline: none;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--terracota); }
+    .form-status {
+      font-size: 0.85rem;
+      color: var(--terracota);
+      min-height: 20px;
+      text-align: center;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 40px;
+      font-size: 0.8rem;
+      color: var(--light);
+      background: var(--dark);
+    }
+    footer a { color: var(--terracota); text-decoration: none; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Mobile ── */
+    @media (max-width: 700px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 18px; }
+      section { padding: 60px 20px; }
+      #hero { padding: 100px 20px 50px; }
+      .hero-scroll { left: 20px; }
+      #about .about-grid,
+      .exp-item,
+      .projects-grid,
+      .skills-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+      .exp-item { gap: 8px; }
+      .form-row { grid-template-columns: 1fr; }
+      #contact { padding: var(--section-gap) 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAV — update links if you add/remove sections
+       ============================================= -->
+  <nav>
+    <a class="nav-logo" href="#hero">Yameah.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- =============================================
+       HERO — edit your name, title, tagline
+       ============================================= -->
+  <section id="hero">
+    <p class="hero-eyebrow">ICT Graduate &amp; Solutions Engineer</p>
+    <h1 class="hero-name">
+      Chukuyameah<br><em>Okike.</em>
+    </h1>
+    <p class="hero-tagline">
+      I bridge cloud security, enterprise IT, and technical consulting — 
+      helping organisations deploy and adopt the right solutions.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+    <span class="hero-scroll">Scroll to explore</span>
+  </section>
+
+  <!-- =============================================
+       ABOUT — edit bio text and quick-facts
+       ============================================= -->
+  <section id="about">
+    <div class="divider"></div>
+    <p class="section-label reveal">About Me</p>
+    <h2 class="section-title reveal">Early-career consultant<br>with a technical edge.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm an ICT graduate with hands-on experience across cloud security, enterprise consulting, 
+          and web support. Currently working as a Solutions Engineer Intern at Netskope, I help 
+          enterprise customers navigate cloud security deployments across AWS and Azure environments.
+        </p>
+        <p>
+          I enjoy the intersection of technical depth and customer-facing work — 
+          whether that's running proof-of-value engagements, troubleshooting infrastructure, 
+          or building documentation that actually helps people.
+        </p>
+        <p>
+          I'm actively seeking entry-level roles in <strong>Systems Administration, IT Support, 
+          Helpdesk, or Solutions Engineering</strong> where I can keep growing while delivering real value.
+        </p>
+      </div>
+      <div class="about-facts reveal">
+        <h4>Quick Facts</h4>
+        <!-- Edit these rows -->
+        <div class="fact-row"><span>Location</span><span>Campbelltown, NSW 🇦🇺</span></div>
+        <div class="fact-row"><span>Current Role</span><span>SE Intern @ Netskope</span></div>
+        <div class="fact-row"><span>Education</span><span>Master of ICT — WSU</span></div>
+        <div class="fact-row"><span>Email</span><span>Yameahokike@gmail.com</span></div>
+        <div class="fact-row"><span>Phone</span><span>0449 154 480</span></div>
+        <div class="fact-row"><span>Open to</span><span>Full-time / Contract</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       EXPERIENCE — add/remove exp-item blocks
+       ============================================= -->
+  <section id="experience">
+    <div class="divider"></div>
+    <p class="section-label reveal">Experience</p>
+    <h2 class="section-title reveal">Where I've worked.</h2>
+
+    <!-- Job 1 -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <p class="exp-company">Netskope</p>
+        <p class="exp-date">Jul 2025 – Present</p>
+        <p class="exp-date">Sydney, Australia</p>
+      </div>
+      <div class="exp-body">
+        <p class="exp-role">Solutions Engineer Intern</p>
+        <p class="exp-desc">Supporting enterprise cloud security implementations and proof-of-value engagements across AWS and Azure environments.</p>
+        <ul class="exp-bullets">
+          <li>Supported 10+ enterprise customers during cloud security solution implementations and POV engagements</li>
+          <li>Led 10+ customer-facing technical demos and assisted with configuration of security policies</li>
+          <li>Integrated Netskope with CrowdStrike, Splunk, Microsoft Purview and other client solutions</li>
+          <li>Diagnosed and resolved connectivity issues to retain customer uptime and productivity</li>
+          <li>Analysed traffic flows to support secure application access</li>
+          <li>Produced technical documentation and enablement materials for customer adoption</li>
+          <li>Partnered with sales and engineering teams to advance deal progression</li>
+        </ul>
+        <span class="contrib-tag">Key Contributions</span>
+        <ul class="exp-bullets">
+          <li>Conducted POV sessions contributing to a closed customer deal and revenue generation</li>
+          <li>Heavily contributed to testing and documentation for new Data Management Plane (DPDPA compliance)</li>
+          <li>Developed a customer adoption analysis report identifying at-risk accounts across the ANZ region</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Job 2 -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <p class="exp-company">Go-Getters Consulting</p>
+        <p class="exp-date">Apr 2023 – Dec 2023</p>
+        <p class="exp-date">Abuja, Nigeria</p>
+      </div>
+      <div class="exp-body">
+        <p class="exp-role">Junior IT Consultant</p>
+        <p class="exp-desc">Delivered enterprise IT solution implementations and executive-level stakeholder presentations across public and private sector clients.</p>
+        <ul class="exp-bullets">
+          <li>Prepared technical proposals and presented solution demos to executive-level stakeholders</li>
+          <li>Applied analytical problem-solving to support enterprise IT implementations</li>
+          <li>Collaborated with cross-functional teams to align technical solutions with business objectives</li>
+        </ul>
+        <span class="contrib-tag">Key Contributions</span>
+        <ul class="exp-bullets">
+          <li>Co-led an IT project for the Nigerian Ministry of Transportation</li>
+          <li>Supported implementation of a web-based management system in governmental bodies</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Job 3 -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <p class="exp-company">Jake Riley LTD</p>
+        <p class="exp-date">Jan 2023 – Apr 2023</p>
+        <p class="exp-date">Abuja, Nigeria</p>
+      </div>
+      <div class="exp-body">
+        <p class="exp-role">IT / Web Support Intern</p>
+        <p class="exp-desc">Supported web and IT system configuration, maintenance, and enterprise solution architecture workflows.</p>
+        <ul class="exp-bullets">
+          <li>Assisted in configuration and maintenance of web and IT systems</li>
+          <li>Supported operational resource configuration and observed enterprise solution architecture workflows</li>
+        </ul>
+        <span class="contrib-tag">Key Contributions</span>
+        <ul class="exp-bullets">
+          <li>Managed the company's primary website</li>
+          <li>Built and maintained the website for the Nigerian Oil and Gas Opportunity Fair (NOGOF)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       PROJECTS — edit project cards
+       ============================================= -->
+  <section id="projects">
+    <div class="divider"></div>
+    <p class="section-label reveal">Projects</p>
+    <h2 class="section-title reveal">Things I've built.</h2>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card reveal">
+        <span class="project-icon">☁️</span>
+        <p class="project-title">Azure Private App Deployment</p>
+        <p class="project-desc">
+          Built and deployed a private application using Azure Linux VMs and VNets, 
+          implementing secure access and network segmentation based on a Zero Trust architecture.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Azure</span>
+          <span class="tag">Linux VM</span>
+          <span class="tag">VNet</span>
+          <span class="tag">Zero Trust</span>
+          <span class="tag">Network Security</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal">
+        <span class="project-icon">🔬</span>
+        <p class="project-title">AWS Cloud Labs</p>
+        <p class="project-desc">
+          Completed a structured cloud course and consistently deployed AWS solutions for testing and learning, 
+          covering EC2, VPC, S3, and IAM configurations.
+        </p>
+        <div class="project-tags">
+          <span class="tag">AWS</span>
+          <span class="tag">EC2</span>
+          <span class="tag">VPC</span>
+          <span class="tag">S3</span>
+          <span class="tag">IAM</span>
+        </div>
+      </div>
+
+      <!-- Project 3 — add/edit your own below -->
+      <div class="project-card reveal">
+        <span class="project-icon">🌐</span>
+        <p class="project-title">NOGOF Website</p>
+        <p class="project-desc">
+          Built and maintained the official website for the Nigerian Oil and Gas Opportunity Fair 
+          during my internship at Jake Riley LTD.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Web Development</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Maintenance</span>
+        </div>
+      </div>
+
+      <!-- Project 4 — placeholder, edit or remove -->
+      <div class="project-card reveal">
+        <span class="project-icon">📊</span>
+        <p class="project-title">Customer Adoption Analysis</p>
+        <p class="project-desc">
+          Developed a customer adoption analysis report identifying at-risk accounts, 
+          contributing to improved customer retention strategies across the ANZ region at Netskope.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Customer Success</span>
+          <span class="tag">ANZ</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       SKILLS — edit skill groups and items
+       ============================================= -->
+  <section id="skills">
+    <div class="divider"></div>
+    <p class="section-label reveal">Skills</p>
+    <h2 class="section-title reveal">What I work with.</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group reveal">
+        <h4>Cloud</h4>
+        <ul class="skill-list">
+          <li>AWS — EC2, VPC, S3, IAM</li>
+          <li>Azure — VMs, VNets, Entra ID</li>
+          <li>Azure Intune</li>
+          <li>Cloud Security Architecture</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h4>Networking</h4>
+        <ul class="skill-list">
+          <li>TCP/IP &amp; DNS</li>
+          <li>Traffic Analysis</li>
+          <li>Subnetting</li>
+          <li>Firewall Configuration</li>
+          <li>ZTNA / SWG</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h4>Security</h4>
+        <ul class="skill-list">
+          <li>Zero Trust Architecture</li>
+          <li>SWG / ZTNA / SASE</li>
+          <li>Netskope Platform</li>
+          <li>CrowdStrike, Splunk</li>
+          <li>Microsoft Purview</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h4>Programming</h4>
+        <ul class="skill-list">
+          <li>JavaScript</li>
+          <li>React (familiar)</li>
+          <li>Python (basic)</li>
+          <li>HTML &amp; CSS</li>
+          <li>REST APIs</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h4>Tools</h4>
+        <ul class="skill-list">
+          <li>Git &amp; GitHub</li>
+          <li>SQL</li>
+          <li>Postman</li>
+          <li>Linux / CLI</li>
+          <li>Microsoft 365</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <h4>Soft Skills</h4>
+        <ul class="skill-list">
+          <li>Customer-facing presentations</li>
+          <li>Technical documentation</li>
+          <li>Cross-functional collaboration</li>
+          <li>Stakeholder communication</li>
+          <li>Problem solving</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Certifications -->
+    <div class="certs-row">
+      <div class="cert-badge reveal">
+        <span class="cert-icon">🏅</span>
+        <div class="cert-info">
+          <p class="cert-name">Netskope Certified Cloud Security Integrator</p>
+          <p class="cert-issuer">NCCSI — Netskope</p>
+        </div>
+      </div>
+      <div class="cert-badge reveal">
+        <span class="cert-icon">🏅</span>
+        <div class="cert-info">
+          <p class="cert-name">Netskope Certified Cloud Security Administrator</p>
+          <p class="cert-issuer">NCCSA — Netskope</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       EDUCATION — edit school/degree/year
+       ============================================= -->
+  <section id="education">
+    <div class="divider"></div>
+    <p class="section-label reveal">Education</p>
+    <h2 class="section-title reveal">Where I studied.</h2>
+
+    <div class="edu-item reveal">
+      <div>
+        <p class="edu-school">Western Sydney University</p>
+        <p class="edu-degree">Master of Information and Communication Technology (ICT)</p>
+      </div>
+      <p class="edu-year">2024 – 2025</p>
+    </div>
+
+    <div class="edu-item reveal">
+      <div>
+        <p class="edu-school">Afe Babalola University</p>
+        <p class="edu-degree">Bachelor of Computer Engineering</p>
+      </div>
+      <p class="edu-year">2017 – 2022</p>
+    </div>
+
+  </section>
+
+  <!-- =============================================
+       CONTACT — edit your details & form endpoint
+       ============================================= -->
+  <section id="contact">
+    <div class="inner">
+      <div class="divider"></div>
+      <p class="section-label reveal">Contact</p>
+      <h2 class="section-title reveal">Let's talk.</h2>
+      <div class="contact-grid">
+        <div class="contact-intro reveal">
+          <p>I'm open to entry-level opportunities in System Administration, IT Support, Helpdesk, and Solutions Engineering across Sydney and remote.</p>
+          <p>Feel free to reach out — I'm always happy to chat.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:Yameahokike@gmail.com">
+              <span class="link-icon">✉️</span> Yameahokike@gmail.com
+            </a>
+            <a class="contact-link" href="tel:0449154480">
+              <span class="link-icon">📞</span> 0449 154 480
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/yameah" target="_blank" rel="noopener">
+              <span class="link-icon">💼</span> linkedin.com/in/yameah
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact form — uses Formspree (free). Replace YOUR_FORM_ID below.
+             1. Go to https://formspree.io and create a free account
+             2. Create a new form — you'll get an ID like "xpwzrqab"
+             3. Replace YOUR_FORM_ID with that ID -->
+        <form
+          class="contact-form reveal"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          id="contactForm"
+        >
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What's it about?" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me more..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message →</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer>
+    <p>© 2025 Chukuyameah Okike · Built with HTML, CSS &amp; JS · Hosted on <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+  </footer>
+
+  <!-- =============================================
+       JAVASCRIPT — scroll reveal + form handling
+       ============================================= -->
+  <script>
+    // --- Scroll reveal ---
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // stagger siblings
+          const siblings = [...entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
+          const delay = siblings.indexOf(entry.target) * 80;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // --- Contact form (Formspree async) ---
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+          });
+          if (res.ok) {
+            status.textContent = '✓ Message sent! I\'ll get back to you soon.';
+            form.reset();
+          } else {
+            status.textContent = 'Hmm, something went wrong. Try emailing directly.';
+          }
+        } catch {
+          status.textContent = 'Network error. Please email directly.';
+        }
+      });
+    }
+
+    // --- Smooth active nav highlighting ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--terracota)' : '';
+      });
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
